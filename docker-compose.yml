@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: enterprise-mcp-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${V2_PG_DATABASE:-enterprise_mcp}
+      POSTGRES_USER: ${V2_PG_ADMIN_USER:-postgres_admin}
+      POSTGRES_PASSWORD: ${V2_PG_ADMIN_PASSWORD:-dev_admin_change_me}
+    ports:
+      - "${V2_PG_PORT:-5432}:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./src/v2_core/semantic/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./src/v2_core/semantic/semantic_views.sql:/docker-entrypoint-initdb.d/02_semantic_views.sql:ro
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${V2_PG_ADMIN_USER:-postgres_admin} -d ${V2_PG_DATABASE:-enterprise_mcp}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  redis:
+    image: redis:7-alpine
+    container_name: enterprise-mcp-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "${V2_REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+volumes:
+  pg_data:
+  redis_data:
