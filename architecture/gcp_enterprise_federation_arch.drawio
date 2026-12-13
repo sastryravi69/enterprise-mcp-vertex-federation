@@ -5,7 +5,7 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="banner" value="&lt;b&gt;GCP Zero-Trust AI Control Plane — Enterprise Semantic Federation &amp;amp; FinOps Reference Architecture (v2-core)&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#334155'&gt;Eliminates Semantic Drift (14x Multi-Table Fan-Out Blocked) &amp;amp; Triple-Meter Cost Trap (Data Cloud Credits + Databricks DBUs + LLM Tokens)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#1e293b;fontColor=#f8fafc;fontSize=15;strokeWidth=2;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+        <mxCell id="banner" value="&lt;b&gt;GCP Zero-Trust AI Control Plane — Enterprise Semantic Federation &amp;amp; FinOps Architecture&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#334155'&gt;Eliminates Semantic Drift (14x Multi-Table Fan-Out Blocked) &amp;amp; Triple-Meter Cost Trap (Data Cloud Credits + Databricks DBUs + LLM Tokens)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#1e293b;fontColor=#f8fafc;fontSize=15;strokeWidth=2;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
           <mxGeometry x="24" y="16" width="1792" height="64" as="geometry" />
         </mxCell>
         <mxCell id="identity_strip" value="&lt;b&gt;Zero-Trust Identity &amp;amp; Security Fabric:  Entra ID / Salesforce OIDC -&amp;gt; SecurityContext(tenant_id, allowed_regions, roles, trace_id)   |   Zero Static Keys   |   CMEK + Private Link / VPC-SC&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#64748b;fontColor=#0f172a;fontSize=11;strokeWidth=2;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
@@ -50,10 +50,10 @@
         <mxCell id="dbx_warehouse" value="&lt;b&gt;Meter 2 Guarded: Databricks SQL DBUs&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#334155'&gt;3000ms statement_timeout + max_rows Cap&lt;br/&gt;Redis Cache Hits = 0 DBUs Consumed&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1e40af;fontColor=#0f172a;fontSize=12;strokeWidth=2;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
           <mxGeometry x="440" y="746" width="378" height="96" as="geometry" />
         </mxCell>
-        <mxCell id="dbx_local_equiv" value="&lt;b&gt;Local v2-core Parity: PostgreSQL 16 RLS&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#334155'&gt;schema.sql + semantic_views.sql + mcp_readonly&lt;br/&gt;1:1 Contract Parity via SemanticBackend ABC&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#3b82f6;fontColor=#0f172a;fontSize=12;strokeWidth=2;dashed=1;dashPattern=6 4;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+        <mxCell id="dbx_local_equiv" value="&lt;b&gt;Local Dev Parity: PostgreSQL 16 RLS&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#334155'&gt;schema.sql + semantic_views.sql + mcp_readonly&lt;br/&gt;1:1 Contract Parity via SemanticBackend ABC&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#3b82f6;fontColor=#0f172a;fontSize=12;strokeWidth=2;dashed=1;dashPattern=6 4;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
           <mxGeometry x="440" y="864" width="378" height="74" as="geometry" />
         </mxCell>
-        <mxCell id="zone3" value="&lt;b&gt;ZONE 3: GCP VPC Service Controls — Zero-Trust AI Control Plane (v2-core)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#15803d;fontColor=#14532d;fontSize=12;strokeWidth=2;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;container=0;" vertex="1" parent="1">
+        <mxCell id="zone3" value="&lt;b&gt;ZONE 3: GCP VPC Service Controls — Zero-Trust AI Control Plane&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#15803d;fontColor=#14532d;fontSize=12;strokeWidth=2;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;container=0;" vertex="1" parent="1">
           <mxGeometry x="864" y="144" width="552" height="814" as="geometry" />
         </mxCell>
         <mxCell id="gcp_apigee" value="&lt;b&gt;Apigee API Gateway + VPC Service Controls&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#334155'&gt;Zero-Egress Perimeter | Validates OIDC -&amp;gt; SecurityContext&lt;br/&gt;Private Service Connect Ingress (No Public Internet)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#0f172a;fontSize=12;strokeWidth=2;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
@@ -80,7 +80,7 @@
         <mxCell id="gcp_sdp_kms" value="&lt;b&gt;Cloud SDP (DLP) + Cloud KMS (CMEK) + Secret Manager&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#334155'&gt;In-Transit PII/Secret Redaction | Sovereign CMEK Keys | Zero Static Secrets&lt;br/&gt;Zero Data Retention (ZDR) Enforced on Vertex AI Inference Endpoints&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#059669;fontColor=#0f172a;fontSize=12;strokeWidth=2;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
           <mxGeometry x="884" y="758" width="512" height="102" as="geometry" />
         </mxCell>
-        <mxCell id="gcp_ready_badge" value="&lt;b&gt;80% Control Plane Already Engineered &amp;amp; Tested on Branch v2-core&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#334155'&gt;Contracts, Cascade Router, Breakers, Cache &amp;amp; Audit Work Today&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#16a34a;fontColor=#0f172a;fontSize=11;strokeWidth=2;dashed=1;dashPattern=6 4;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+        <mxCell id="gcp_ready_badge" value="&lt;b&gt;Vendor-Neutral Control Plane (interfaces.py &amp;amp; security_context.py)&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#334155'&gt;Contracts, Cascade Router, Breakers, Cache &amp;amp; Audit Run Standalone&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#16a34a;fontColor=#0f172a;fontSize=11;strokeWidth=2;dashed=1;dashPattern=6 4;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
           <mxGeometry x="884" y="878" width="512" height="60" as="geometry" />
         </mxCell>
         <mxCell id="zone4" value="&lt;b&gt;ZONE 4: Telemetry, Immutable Audit &amp;amp; CI Gate&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#faf5ff;strokeColor=#7e22ce;fontColor=#581c87;fontSize=12;strokeWidth=2;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;container=0;" vertex="1" parent="1">
@@ -98,7 +98,7 @@
         <mxCell id="ciso_scorecard" value="&lt;b&gt;Executive &amp;amp; CISO Approval Gates&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#334155'&gt;• 0% Fan-Out Revenue Inflation (14x Prevented)&lt;br/&gt;• 100% DB-Level Tenant &amp;amp; Region Isolation&lt;br/&gt;• Triple-Meter CPI Spend Under Hard Caps&lt;br/&gt;• Cryptographic Audit Integrity Verified&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#475569;fontColor=#0f172a;fontSize=12;strokeWidth=2;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
           <mxGeometry x="1462" y="640" width="334" height="168" as="geometry" />
         </mxCell>
-        <mxCell id="tracer_bullet" value="&lt;b&gt;2-Week GCP Tracer Bullet Target&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#334155'&gt;Cloud Run + Vertex AI + 2 Unity Catalog Views&lt;br/&gt;Non-Prod Sandbox Ready for Sign-Off&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#0f172a;fontSize=12;strokeWidth=2;dashed=1;dashPattern=6 4;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+        <mxCell id="tracer_bullet" value="&lt;b&gt;Production Cloud Integration Target&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#334155'&gt;Cloud Run + Vertex AI + Unity Catalog Views&lt;br/&gt;Swaps Cleanly via SemanticBackend ABC&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#0f172a;fontSize=12;strokeWidth=2;dashed=1;dashPattern=6 4;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
           <mxGeometry x="1462" y="834" width="334" height="104" as="geometry" />
         </mxCell>
         <mxCell id="legend" value="&lt;b&gt;Legend:   [Blue Dashed] Zero-Copy Delta Sharing (No ETL)    [Cyan] Salesforce Private Connect (mTLS + OIDC)    [Emerald] Governed MCP &amp;amp; Tenant Cache ($0 Hit)    [Amber] Flash-&amp;gt;Pro Cascade &amp;amp; Triple-Meter Breakers    [Purple] Splunk Hash-Chained Audit &amp;amp; Golden Eval Gate&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#1e293b;fontSize=11;strokeWidth=2;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
@@ -113,7 +113,7 @@
         <mxCell id="e_trust_pc" value="Policy Checked" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=2.2;fontColor=#0284c7;fontSize=10;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;endArrow=classic;endFill=1;" edge="1" parent="1" source="einstein_trust" target="sf_private_connect">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_adls_uc" value="Medallion Gold" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1d4ed8;strokeWidth=2.2;fontColor=#1d4ed8;fontSize=10;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;endArrow=classic;endFill=1;" edge="1" parent="1" source="adls_medallion" target="uc_views">
+        <mxCell id="e_adls_uc" value="Medallion Gold" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1d4ed8;strokeWidth=2.2;fontColor=#1d4ed8;fontSize=10;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.84;exitY=1.0;exitDx=0;exitDy=0;entryX=0.84;entryY=0.0;entryDx=0;entryDy=0;endArrow=classic;endFill=1;" edge="1" parent="1" source="adls_medallion" target="uc_views">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e_views_rls" value="Grain Locked" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=2.2;fontColor=#0284c7;fontSize=10;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;endArrow=classic;endFill=1;" edge="1" parent="1" source="uc_views" target="uc_rls">
@@ -143,11 +143,11 @@
         <mxCell id="e_apigee_mcp" value="SecurityContext" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16a34a;strokeWidth=2.2;fontColor=#16a34a;fontSize=10;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;endArrow=classic;endFill=1;" edge="1" parent="1" source="gcp_apigee" target="gcp_mcp">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_mcp_uc" value="Governed Metric Query" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#047857;strokeWidth=2.2;fontColor=#047857;fontSize=10;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.0;exitY=0.5;exitDx=0;exitDy=0;entryX=1.0;entryY=0.5;entryDx=0;entryDy=0;startArrow=classic;startFill=1;endArrow=classic;endFill=1;" edge="1" parent="1" source="gcp_mcp" target="uc_views">
+        <mxCell id="e_mcp_uc" value="Metric Query" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#047857;strokeWidth=2.2;fontColor=#047857;fontSize=10;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.0;exitY=0.65;exitDx=0;exitDy=0;entryX=1.0;entryY=0.72;entryDx=0;entryDy=0;startArrow=classic;startFill=1;endArrow=classic;endFill=1;" edge="1" parent="1" source="gcp_mcp" target="uc_views">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="851" y="356" />
-              <mxPoint x="851" y="396" />
+              <mxPoint x="851" y="370" />
+              <mxPoint x="851" y="415" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -174,16 +174,16 @@
         <mxCell id="e_router_splunk" value="Audit Chain" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6d28d9;strokeWidth=2.2;fontColor=#6d28d9;fontSize=10;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.35;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;endArrow=classic;endFill=1;" edge="1" parent="1" source="gcp_cascade" target="splunk_audit">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1429" y="504" />
-              <mxPoint x="1429" y="390" />
+              <mxPoint x="1423" y="504" />
+              <mxPoint x="1423" y="390" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e_mcp_ci" value="Eval Gate" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#be185d;strokeWidth=2.2;fontColor=#be185d;fontSize=10;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.8;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;dashPattern=6 4;endArrow=classic;endFill=1;" edge="1" parent="1" source="gcp_mcp" target="ci_eval_gate">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1429" y="385" />
-              <mxPoint x="1429" y="542" />
+              <mxPoint x="1434" y="385" />
+              <mxPoint x="1434" y="542" />
             </Array>
           </mxGeometry>
         </mxCell>

@@ -17,9 +17,9 @@ This repository implements a **vendor-neutral, contract-first GCP Zero-Trust AI 
 
 ## 4-Zone Enterprise Federation Architecture
 
-![GCP Zero-Trust Enterprise Federation Architecture](docs/gcp_enterprise_federation_arch.svg)
+![GCP Zero-Trust Enterprise Federation Architecture](architecture/gcp_enterprise_federation_arch.svg)
 
-*(Editable Draw.io source: [docs/gcp_enterprise_federation_arch.drawio](docs/gcp_enterprise_federation_arch.drawio) · Generator: [scripts/generate_v2_architecture.py](scripts/generate_v2_architecture.py).)*
+*(Editable Draw.io source: [architecture/gcp_enterprise_federation_arch.drawio](architecture/gcp_enterprise_federation_arch.drawio) · High-Res PNG: [architecture/gcp_enterprise_federation_arch_highres.png](architecture/gcp_enterprise_federation_arch_highres.png) · Generator: [scripts/generate_v2_architecture.py](scripts/generate_v2_architecture.py).)*
 
 ```mermaid
 flowchart LR

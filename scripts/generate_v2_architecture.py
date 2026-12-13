@@ -1,8 +1,10 @@
 """Generate presentation-ready 4-Zone GCP + Salesforce + Azure Databricks architecture diagrams.
 
 Outputs:
-1. docs/gcp_enterprise_federation_arch.svg  (Vector SVG for README & Slides)
-2. docs/gcp_enterprise_federation_arch.drawio (Editable Draw.io mxfile XML)
+1. architecture/gcp_enterprise_federation_arch.svg          (Vector SVG for README & Slides)
+2. architecture/gcp_enterprise_federation_arch.drawio       (Editable Draw.io mxfile XML)
+3. architecture/gcp_enterprise_federation_arch.png          (Standard PNG export, if headless browser available)
+4. architecture/gcp_enterprise_federation_arch_highres.png  (2x High-Res PNG export, if headless browser available)
 """
 
 from __future__ import annotations
@@ -12,10 +14,17 @@ import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from pathlib import Path
 
+try:
+    from .generate_blueprint import export_png
+except ImportError:
+    from generate_blueprint import export_png
+
 ROOT_DIR = Path(__file__).resolve().parents[1]
-DOCS_DIR = ROOT_DIR / "docs"
-SVG_PATH = DOCS_DIR / "gcp_enterprise_federation_arch.svg"
-DRAWIO_PATH = DOCS_DIR / "gcp_enterprise_federation_arch.drawio"
+ARCH_DIR = ROOT_DIR / "architecture"
+SVG_PATH = ARCH_DIR / "gcp_enterprise_federation_arch.svg"
+DRAWIO_PATH = ARCH_DIR / "gcp_enterprise_federation_arch.drawio"
+PNG_PATH = ARCH_DIR / "gcp_enterprise_federation_arch.png"
+HIGHRES_PNG_PATH = ARCH_DIR / "gcp_enterprise_federation_arch_highres.png"
 
 CANVAS_W = 1840
 CANVAS_H = 1080
@@ -104,7 +113,7 @@ def build_architecture() -> tuple[list[Box], list[Edge]]:
         # Top Executive Banner
         Box(
             id="banner",
-            label="GCP Zero-Trust AI Control Plane — Enterprise Semantic Federation & FinOps Reference Architecture (v2-core)",
+            label="GCP Zero-Trust AI Control Plane — Enterprise Semantic Federation & FinOps Architecture",
             sublabel="Eliminates Semantic Drift (14x Multi-Table Fan-Out Blocked) & Triple-Meter Cost Trap (Data Cloud Credits + Databricks DBUs + LLM Tokens)",
             x=24,
             y=16,
@@ -297,7 +306,7 @@ def build_architecture() -> tuple[list[Box], list[Edge]]:
         ),
         Box(
             id="dbx_local_equiv",
-            label="Local v2-core Parity: PostgreSQL 16 RLS",
+            label="Local Dev Parity: PostgreSQL 16 RLS",
             sublabel="schema.sql + semantic_views.sql + mcp_readonly\n1:1 Contract Parity via SemanticBackend ABC",
             x=440,
             y=864,
@@ -312,7 +321,7 @@ def build_architecture() -> tuple[list[Box], list[Edge]]:
         # ------------------------------------------------------------------
         Box(
             id="zone3",
-            label="ZONE 3: GCP VPC Service Controls — Zero-Trust AI Control Plane (v2-core)",
+            label="ZONE 3: GCP VPC Service Controls — Zero-Trust AI Control Plane",
             x=864,
             y=144,
             w=552,
@@ -346,7 +355,7 @@ def build_architecture() -> tuple[list[Box], list[Edge]]:
             h=96,
             fill="#bbf7d0",
             stroke="#047857",
-            badge="READY IN V2",
+            badge="MCP GATEWAY",
         ),
         Box(
             id="gcp_cascade",
@@ -423,8 +432,8 @@ def build_architecture() -> tuple[list[Box], list[Edge]]:
         ),
         Box(
             id="gcp_ready_badge",
-            label="80% Control Plane Already Engineered & Tested on Branch v2-core",
-            sublabel="Contracts, Cascade Router, Breakers, Cache & Audit Work Today",
+            label="Vendor-Neutral Control Plane (interfaces.py & security_context.py)",
+            sublabel="Contracts, Cascade Router, Breakers, Cache & Audit Run Standalone",
             x=884,
             y=878,
             w=512,
@@ -501,8 +510,8 @@ def build_architecture() -> tuple[list[Box], list[Edge]]:
         ),
         Box(
             id="tracer_bullet",
-            label="2-Week GCP Tracer Bullet Target",
-            sublabel="Cloud Run + Vertex AI + 2 Unity Catalog Views\nNon-Prod Sandbox Ready for Sign-Off",
+            label="Production Cloud Integration Target",
+            sublabel="Cloud Run + Vertex AI + Unity Catalog Views\nSwaps Cleanly via SemanticBackend ABC",
             x=1462,
             y=834,
             w=334,
@@ -532,7 +541,7 @@ def build_architecture() -> tuple[list[Box], list[Edge]]:
         Edge("e_dc_trust", "sf_data_cloud", "einstein_trust", "Grounded Context", "#0891b2", exit_x=0.5, exit_y=1.0, entry_x=0.5, entry_y=0.0),
         Edge("e_trust_pc", "einstein_trust", "sf_private_connect", "Policy Checked", "#0284c7", exit_x=0.5, exit_y=1.0, entry_x=0.5, entry_y=0.0),
         # ADLS -> UC Views -> Delta Sharing
-        Edge("e_adls_uc", "adls_medallion", "uc_views", "Medallion Gold", "#1d4ed8", exit_x=0.5, exit_y=1.0, entry_x=0.5, entry_y=0.0, label_pos=(629, 299)),
+        Edge("e_adls_uc", "adls_medallion", "uc_views", "Medallion Gold", "#1d4ed8", exit_x=0.84, exit_y=1.0, entry_x=0.84, entry_y=0.0, label_pos=(758, 299)),
         Edge("e_views_rls", "uc_views", "uc_rls", "Grain Locked", "#0284c7", exit_x=0.5, exit_y=1.0, entry_x=0.5, entry_y=0.0),
         Edge("e_rls_ds", "uc_rls", "uc_delta_sharing", "RLS Applied", "#1d4ed8", exit_x=0.5, exit_y=1.0, entry_x=0.5, entry_y=0.0),
         # Delta Sharing -> Salesforce Data Cloud (Zero-Copy)
@@ -541,7 +550,7 @@ def build_architecture() -> tuple[list[Box], list[Edge]]:
         Edge("e_pc_apigee", "sf_private_connect", "gcp_apigee", "Private Connect (OAuth JWT + mTLS)", "#0e7490", bidirectional=True, exit_x=1.0, exit_y=0.5, entry_x=0.0, entry_y=0.5, waypoints=((407, 674), (407, 964), (851, 964), (851, 231)), label_pos=(629, 964)),
         # Apigee -> MCP Gateway -> Unity Catalog / DBX
         Edge("e_apigee_mcp", "gcp_apigee", "gcp_mcp", "SecurityContext", "#16a34a", exit_x=0.5, exit_y=1.0, entry_x=0.5, entry_y=0.0),
-        Edge("e_mcp_uc", "gcp_mcp", "uc_views", "Governed Metric Query", "#047857", bidirectional=True, exit_x=0.0, exit_y=0.5, entry_x=1.0, entry_y=0.5, waypoints=((851, 356), (851, 396)), label_pos=(851, 376)),
+        Edge("e_mcp_uc", "gcp_mcp", "uc_views", "Metric Query", "#047857", bidirectional=True, exit_x=0.0, exit_y=0.65, entry_x=1.0, entry_y=0.72, waypoints=((851, 370), (851, 415)), label_pos=(851, 418)),
         # MCP <-> Cache & Cascade Router
         Edge("e_mcp_cache", "gcp_mcp", "gcp_cache", "Scoped Cache", "#0d9488", bidirectional=True, exit_x=1.0, exit_y=0.5, entry_x=1.0, entry_y=0.5, waypoints=((1406, 356), (1406, 688)), label_pos=(1354, 628)),
         Edge("e_mcp_flash", "gcp_mcp", "gemini_flash", "Tier 1 Lookup", "#15803d", exit_x=0.25, exit_y=1.0, entry_x=0.5, entry_y=0.0, label_pos=(1011, 421)),
@@ -549,8 +558,8 @@ def build_architecture() -> tuple[list[Box], list[Edge]]:
         Edge("e_flash_pro", "gemini_flash", "gemini_pro", "Escalate", "#b45309", dashed=True, exit_x=1.0, exit_y=0.5, entry_x=0.0, entry_y=0.5, label_pos=(1140, 515)),
         # Zone 3 -> Zone 4 Telemetry, Audit & CI
         Edge("e_gcp_otel", "gcp_apigee", "otel_collector", "trace_id", "#7e22ce", exit_x=1.0, exit_y=0.5, entry_x=0.0, entry_y=0.5, label_pos=(1429, 236)),
-        Edge("e_router_splunk", "gcp_cascade", "splunk_audit", "Audit Chain", "#6d28d9", exit_x=1.0, exit_y=0.35, entry_x=0.0, entry_y=0.5, waypoints=((1429, 504), (1429, 390)), label_pos=(1429, 412)),
-        Edge("e_mcp_ci", "gcp_mcp", "ci_eval_gate", "Eval Gate", "#be185d", dashed=True, exit_x=1.0, exit_y=0.8, entry_x=0.0, entry_y=0.5, waypoints=((1429, 385), (1429, 542)), label_pos=(1429, 542)),
+        Edge("e_router_splunk", "gcp_cascade", "splunk_audit", "Audit Chain", "#6d28d9", exit_x=1.0, exit_y=0.35, entry_x=0.0, entry_y=0.5, waypoints=((1423, 504), (1423, 390)), label_pos=(1423, 412)),
+        Edge("e_mcp_ci", "gcp_mcp", "ci_eval_gate", "Eval Gate", "#be185d", dashed=True, exit_x=1.0, exit_y=0.8, entry_x=0.0, entry_y=0.5, waypoints=((1434, 385), (1434, 542)), label_pos=(1434, 542)),
     ]
 
     return boxes, edges
@@ -635,6 +644,7 @@ def generate_svg(boxes: list[Box], edges: list[Edge]) -> str:
                 f'fill="{sub_fill}">{html.escape(sl)}</text>'
             )
 
+    edge_points: list[tuple[Edge, list[tuple[float, float]]]] = []
     for e in edges:
         src = box_map[e.source]
         dst = box_map[e.target]
@@ -643,6 +653,7 @@ def generate_svg(boxes: list[Box], edges: list[Edge]) -> str:
         tx = dst.x + dst.w * e.entry_x
         ty = dst.y + dst.h * e.entry_y
         pts = [(sx, sy), *e.waypoints, (tx, ty)]
+        edge_points.append((e, pts))
         pts_str = " ".join(f"{px},{py}" for px, py in pts)
         dash = ' stroke-dasharray="6,4"' if e.dashed else ""
         cid = e.stroke.lstrip("#")
@@ -651,11 +662,12 @@ def generate_svg(boxes: list[Box], edges: list[Edge]) -> str:
             f'<polyline points="{pts_str}" fill="none" stroke="{e.stroke}" stroke-width="2.2"{dash} '
             f'marker-end="url(#arrow-{cid})"{start_mk}/>'
         )
+
+    for e, pts in edge_points:
         if e.label:
             if e.label_pos is not None:
                 mx, my = e.label_pos
             else:
-                # Use midpoint of the longest segment instead of vertex index
                 best_seg = max(
                     range(len(pts) - 1),
                     key=lambda idx: abs(pts[idx + 1][0] - pts[idx][0]) + abs(pts[idx + 1][1] - pts[idx][1]),
@@ -665,7 +677,7 @@ def generate_svg(boxes: list[Box], edges: list[Edge]) -> str:
             pw = max(84, int(len(e.label) * 6.0 + 18))
             lines.append(
                 f'<rect x="{mx - pw / 2}" y="{my - 10}" width="{pw}" height="18" rx="4" '
-                f'fill="#ffffff" fill-opacity="0.95" stroke="{e.stroke}" stroke-opacity="0.4" stroke-width="1"/>'
+                f'fill="#ffffff" fill-opacity="0.97" stroke="{e.stroke}" stroke-opacity="0.4" stroke-width="1"/>'
                 f'<text x="{mx}" y="{my + 3}" text-anchor="middle" '
                 f'font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" '
                 f'font-weight="700" fill="{e.stroke}">{html.escape(e.label)}</text>'
@@ -764,12 +776,19 @@ def generate_drawio_xml(boxes: list[Box], edges: list[Edge]) -> str:
 
 
 def main() -> None:
-    DOCS_DIR.mkdir(parents=True, exist_ok=True)
+    ARCH_DIR.mkdir(parents=True, exist_ok=True)
     boxes, edges = build_architecture()
     validate_layout(boxes)
     SVG_PATH.write_text(generate_svg(boxes, edges), encoding="utf-8")
     DRAWIO_PATH.write_text(generate_drawio_xml(boxes, edges), encoding="utf-8")
-    print(f"Generated {SVG_PATH} and {DRAWIO_PATH} ({len(boxes)} nodes, {len(edges)} flows).")
+    std_ok = export_png(SVG_PATH, PNG_PATH, scale=1)
+    high_ok = export_png(SVG_PATH, HIGHRES_PNG_PATH, scale=2)
+    png_msg = ""
+    if std_ok:
+        png_msg += f", {PNG_PATH}"
+    if high_ok:
+        png_msg += f", {HIGHRES_PNG_PATH}"
+    print(f"Generated {SVG_PATH}, {DRAWIO_PATH}{png_msg} ({len(boxes)} nodes, {len(edges)} flows).")
 
 
 if __name__ == "__main__":
