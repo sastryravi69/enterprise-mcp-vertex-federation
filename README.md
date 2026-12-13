@@ -62,3 +62,42 @@ Run directly via `.venv\Scripts\` (works on PowerShell even when `.ps1` script e
 ## Enabling Live Google Cloud Vertex AI (Optional)
 Copy `.env.example` to `.env`, set `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION`, and authenticate via Application Default Credentials (`gcloud auth application-default login`). Without cloud credentials, the PoC defaults cleanly to `local_mcp_sandbox` while still executing the real MCP stdio server and privacy boundary checks.
 
+---
+
+## Enterprise Upgrade (`v2-core` Architecture)
+
+Branch `v2-core` upgrades the `v1-poc` baseline into a pluggable, multi-tenant enterprise architecture:
+
+| Capability | `v1-poc` (Tag `v1-poc`) | `v2-core` (Enterprise Baseline) |
+|---|---|---|
+| **Data & Isolation** | 4-table SQLite, single-tenant, app-level filters | PostgreSQL 16 (`FORCE ROW LEVEL SECURITY`), `mcp_readonly` least-privilege role, composite tenant/region FKs |
+| **SQL & Grain Safety** | Direct parameterized SQLite queries | Governed semantic views (`v_account_arr_summary`, `v_regional_revenue_kpis`) with pre-aggregated CTEs locking grain + `metrics.yaml` allow-list + `statement_timeout = 3000ms` |
+| **Pluggable Contracts** | Coupled `gcc_poc` modules | Vendor-SDK-free `SecurityContext`, `SemanticResult`, and 10 ABCs in `src/v2_core/interfaces.py` |
+| **LLM Routing & FinOps** | Pre-inference complexity heuristic (`PromptRouter`) | `CascadeModelRouter` (`gemini-2.5-flash` -> `gemini-2.5-pro` confidence/schema escalation) + `DeterministicBudgetGuardrail` (max hops, tokens, daily tenant USD) + tenant/region-scoped `TtlResponseCache` |
+| **Audit & Eval Gate** | Local SQLite + JSONL audit log | Splunk/Loki-ready `HashChainedJsonAuditSink` with `verify_chain()` tamper detection + 10-case `golden_dataset.yaml` semantic fidelity gate |
+
+### Enterprise Semantic Federation Mapping (Post-Approval)
+Because `PostgresSemanticBackend` implements the vendor-neutral `SemanticBackend` contract (`list_metrics`, `execute_metric`, `explain_lineage`) and isolates identity/entitlements inside `SecurityContext`, the same contract layer maps directly onto **Azure Databricks Unity Catalog** and **Salesforce Data Cloud**:
+- **Unity Catalog Governance:** `SecurityContext` (`tenant_id`, `allowed_regions`, `roles`) maps to OIDC workload identity + Unity Catalog row filters and column masks, while `metrics.yaml` contracts govern certified Metric Views / Lakehouse Federation endpoints without exposing base Delta tables.
+- **Salesforce Data Cloud Zero-Copy:** Governed semantic outputs (`SemanticResult`) expose grain-locked, pre-aggregated metrics over Zero-Copy Federation (Delta Sharing / Iceberg) to Salesforce Agentforce without duplicating raw ERP/CRM rows or leaking unaggregated fan-out joins.
+
+### Running `v2-core` on Windows PowerShell
+
+```powershell
+# 1. Run the 1-command Office Demo (offline stub mode if local Postgres isn't initialized yet)
+.\.venv\Scripts\python.exe scripts/run_v2_demo.py --backend stub
+
+# 2. Or auto-detect live PostgreSQL 16 (falls back with explicit stub banner if unreachable)
+.\.venv\Scripts\python.exe scripts/run_v2_demo.py --backend auto
+
+# 3. Bootstrap native Windows PostgreSQL 16 (creates enterprise_mcp, loads schema/views, hardens mcp_readonly)
+powershell -ExecutionPolicy Bypass -File .\scripts\init_local_postgres.ps1
+
+# 4. Run Layer 2/3 FinOps, Cache, Audit & 10-case Golden Eval Gate (pure Python)
+.\.venv\Scripts\pytest.exe tests/test_m2_finops_and_audit.py tests/evals/test_semantic_fidelity.py -v
+
+# 5. Run Milestone 1 live PostgreSQL RLS & anti-fan-out tests (requires initialized Postgres 16)
+.\.venv\Scripts\pytest.exe tests/test_m1_semantic_rls.py -v
+```
+
+
